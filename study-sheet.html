@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swimmy Science — Semester 1 Final Study Sheet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317A6A0'/%3E%3Cpath d='M10 44c8-14 20-14 28-4 6 7 12 6 16 2v12H10z' fill='%23FF5E3A' stroke='%230E2A3A' stroke-width='4'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23FFC83D' stroke='%230E2A3A' stroke-width='4'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #0E2A3A;
+      --ink-2: #2E4A5A;
+      --muted: #5E7482;
+      --paper: #F1ECDD;
+      --card: #FFFDF6;
+      --line: #C9C2AE;
+      --coral: #FF5E3A;
+      --sun: #FFC83D;
+      --kelp: #2F8F5B;
+      --lagoon: #17A6A0;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: var(--ink);
+      font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .sheet-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--card);
+      border-bottom: 2px solid var(--ink);
+    }
+    .sheet-toolbar p { margin: 0; color: var(--ink-2); font-size: 12px; }
+    .sheet-toolbar b { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+    .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sheet-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      color: var(--ink);
+      font: 600 12px/1 "Space Grotesk", Arial, sans-serif;
+      text-decoration: none;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+    .sheet-btn.is-primary { background: var(--sun); }
+    .sheet-btn:hover { background: #FFE9A8; }
+    .sheet {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .sheet-head h1 {
+      margin: 0;
+      font-family: "Archivo Black", "Arial Black", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .sheet-head p { margin: 0; color: var(--ink-2); font-size: 11px; }
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin-top: 10px;
+    }
+    .sheet-group { break-inside: avoid; }
+    .sheet-group h2 {
+      margin: 0 0 4px;
+      padding: 3px 7px;
+      color: #FFFDF6;
+      font-family: "Archivo Black", "Arial Black", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--ink);
+      border-radius: 5px;
+    }
+    .sheet-item {
+      padding: 4px 0 5px;
+      border-bottom: 1px dashed var(--line);
+      break-inside: avoid;
+    }
+    .sheet-item:last-child { border-bottom: 0; }
+    .sheet-item h3 {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .sheet-item ul {
+      margin: 2px 0 0;
+      padding: 0 0 0 12px;
+      list-style: disc;
+    }
+    .sheet-item li {
+      margin: 1px 0 0;
+      color: var(--ink-2);
+      font-size: 9.5px;
+      line-height: 1.3;
+    }
+    .sheet-item li b { color: var(--ink); }
+    .sheet-foot {
+      margin-top: 8px;
+      padding-top: 6px;
+      color: var(--muted);
+      font-size: 9px;
+      border-top: 1.5px solid var(--ink);
+    }
+    @media print {
+      @page { size: letter portrait; margin: 0.32in; }
+      body { background: #fff; font-size: 9px; }
+      .sheet-toolbar { display: none; }
+      .sheet { max-width: none; padding: 0; }
+      .sheet-head { padding-bottom: 3px; border-bottom-width: 1.5px; }
+      .sheet-head h1 { font-size: 15px; }
+      .sheet-head p { font-size: 7.5px; }
+      .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; margin-top: 4px; }
+      .sheet-group h2 { margin-bottom: 2px; padding: 2px 5px; font-size: 8px; }
+      .sheet-item { padding: 1px 0 2px; }
+      .sheet-item h3 { font-size: 8.1px; line-height: 1.2; }
+      .sheet-item ul { margin-top: 1px; padding-left: 9px; }
+      .sheet-item li { font-size: 7.2px; line-height: 1.2; }
+      .sheet-foot { margin-top: 3px; padding-top: 2px; font-size: 6.8px; }
+    }
+    @media (max-width: 700px) {
+      .sheet-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet-toolbar">
+    <p><b>Swimmy Science</b> · Semester 1 final study sheet · 28 study-guide lines</p>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-btn is-primary" onclick="window.print()">Print this page</button>
+      <a class="sheet-btn" href="index.html">Back to Swimmy Science</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="sheet-head">
+      <h1>Semester 1 Final Study Sheet</h1>
+      <p>Every study-guide line with the key facts. Print on one page (letter, portrait).</p>
+    </header>
+
+    <div class="sheet-grid">
+      <section class="sheet-group">
+        <h2>Tools of Science</h2>
+        <article class="sheet-item">
+          <h3>Microscope parts, location and function</h3>
+          <ul>
+            <li><b>Ocular lens (eyepiece, 10×):</b> you look through it; magnifies again. <b>Objective lenses (40×, 100×, 400×):</b> on the nosepiece; main magnifiers.</li>
+            <li><b>Nosepiece:</b> holds objectives; turn to click a new lens in. <b>Stage:</b> holds the slide. <b>Stage clips:</b> hold the slide in place.</li>
+            <li><b>Diaphragm:</b> controls light on the slide. <b>Illuminator:</b> light on the base. <b>Coarse focus:</b> first, on low power. <b>Fine focus:</b> sharpens. <b>Arm:</b> carry here. <b>Base:</b> supports the scope.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>How an image looks under a microscope (flipped and zoomed)</h3>
+          <ul>
+            <li>Upside down and flipped left to right.</li>
+            <li>Higher magnification → larger image, smaller field of view (40×: 4.5 mm; 400×: 0.45 mm).</li>
+            <li>Total magnification = ocular × objective (10× × 40× = 400×).</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Metric base units and prefixes (kilo to milli)</h3>
+          <ul>
+            <li><b>Base units:</b> metre (length), gram (mass), litre (volume), second (time).</li>
+            <li>kilo ×1000 · hecto ×100 · deka ×10 · deci ÷10 · centi ÷100 · milli ÷1000.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Marine measurements (fathom, knot, nautical mile, league, atm, psi)</h3>
+          <ul>
+            <li><b>Fathom</b> = 6 ft ≈ 1.83 m. <b>Knot</b> = 1 nautical mile/h ≈ 1.852 km/h. <b>Nautical mile</b> ≈ 1.852 km. <b>League</b> = 3 nautical miles ≈ 5.56 km. <b>Statute mile</b> ≈ 1.609 km.</li>
+            <li><b>1 atm</b> = 101,325 Pa ≈ 14.7 psi. <b>1 psi</b> ≈ 6,895 Pa. Every 10 m of seawater adds about 1 atm.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Root words (anemo- to -troph)</h3>
+          <ul>
+            <li><b>Prefixes:</b> anemo- wind · arthro- joint · aqua- water · archaeo- ancient · auto- self · branchi- gills · cephal- head · chem- chemical · chlor- green · dent- tooth · derm- skin · dors- back · echin- spiny · ect- outside · ex- out · extra- outside/beyond · en- in/inside · inter- between · intra- within · epi- upon/on top · gastro- stomach · halo- salt · hydr- water · ichthy- fish · macro- large · mes- middle · met-/meta- change · nemat- thread · ocul- eye · omni- all · phago- eat · photo- light · pod- foot · pseud- false · therm- heat.</li>
+            <li><b>Suffixes:</b> -phyll leaf · -phyte/-phyt plant · -plasm cell material · -plast cell part · -troph food.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="sheet-group">
+        <h2>History and Maps</h2>
+        <article class="sheet-item">
+          <h3>History of marine biology (Stone Age to the Marine Biological Laboratory)</h3>
+          <ul>
+            <li>Stone Age: shell middens. Phoenicians: early seafarers. Aristotle: grouped sea animals. Columbus 1492 (Caribbean). Magellan 1519–1522 (first voyage around the world). Cook 1768–1779 (three Pacific voyages, naturalists).</li>
+            <li>Darwin HMS Beagle 1831–1836 (coral reefs, barnacles). Wilkes 1838–1842 (Antarctica). Forbes 1840s (Aegean dredging, azoic idea).</li>
+            <li>Thomson HMS Challenger 1872–1876 (first worldwide deep-sea survey). Stazione Zoologica 1872 (Naples). MBL 1888 (Woods Hole).</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Plotting voyages: latitude and longitude on a map</h3>
+          <ul>
+            <li><b>Latitude:</b> 0° at the equator, measured N or S; 90° at the poles. <b>Longitude:</b> 0° at the prime meridian, measured E or W; up to 180°.</li>
+            <li>A point is written (latitude, longitude): 20°N, 155°W is Hawaii.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Geographical landmarks: oceans, Mariana Trench, Mid-Atlantic Ridge, seas, bays, gulfs, islands</h3>
+          <ul>
+            <li><b>Pacific:</b> largest and deepest. <b>Atlantic:</b> between the Americas and Europe/Africa. <b>Indian:</b> between Africa, Asia, Australia, Antarctica. <b>Arctic:</b> smallest and coldest. <b>Southern:</b> surrounds Antarctica.</li>
+            <li><b>Mariana Trench:</b> deepest trench, western Pacific. <b>Mid-Atlantic Ridge:</b> underwater mountain range down the middle of the Atlantic.</li>
+            <li><b>Mediterranean:</b> between Europe and Africa. <b>Caribbean:</b> between Central America and the West Indies. <b>Gulf of Mexico:</b> south of the US, east of Mexico. <b>Bay of Bengal:</b> between India and Southeast Asia. <b>Red Sea:</b> between Africa and the Arabian Peninsula.</li>
+            <li><b>Greenland:</b> largest island. <b>Madagascar:</b> large island in the Indian Ocean. <b>Hawaii:</b> North Pacific. <b>Japan:</b> island arc in the North Pacific.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="sheet-group">
+        <h2>Earth and Plate Tectonics</h2>
+        <article class="sheet-item">
+          <h3>Density: find density, mass and volume</h3>
+          <ul>
+            <li><b>Density = mass ÷ volume.</b> Mass = density × volume. Volume = mass ÷ density.</li>
+            <li>Cold, salty water is densest; warm, fresh water is least dense.</li>
+            <li>Probe: 10.45 kg ÷ 0.010 m³ = 1045 kg/m³. Mass example: 1024 kg/m³ × 2 m³ = 2048 kg. Pressure = 101,325 Pa + ρgh; about 1 atm per 10 m.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Layers of the Earth: three chemical layers, five physical layers, how they interact</h3>
+          <ul>
+            <li><b>Chemical (outside in):</b> crust, mantle, core.</li>
+            <li><b>Physical (outside in):</b> lithosphere (crust + top rigid mantle), asthenosphere (soft, flows slowly), mesosphere (stiff lower mantle), outer core (liquid metal), inner core (solid metal).</li>
+            <li>Heat from the core and mantle drives convection in the asthenosphere; moving rock drags the lithosphere above.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Pangea and continental drift: split, evidence, matching continents</h3>
+          <ul>
+            <li><b>Continental drift:</b> continents move slowly over millions of years. Pangea split about 200 million years ago; rifts opened and the Atlantic formed.</li>
+            <li>Evidence: coastlines fit (South America and Africa), matching rock layers and mountain belts, fossils across now-separate continents.</li>
+            <li>Fossils: Mesosaurus (freshwater reptile), Glossopteris (seed fern), Cynognathus and Lystrosaurus (land reptiles).</li>
+            <li>Neighbors on Pangea: South America–Africa, North America–Europe, India–Africa/Antarctica/Australia.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Three plate boundaries: what they form and what happens to the crust</h3>
+          <ul>
+            <li><b>Divergent (pull apart):</b> new crust forms; Mid-Atlantic Ridge; rift valley on land.</li>
+            <li><b>Convergent (push together):</b> oceanic crust sinks; trenches, volcanoes, mountain ranges, island arcs.</li>
+            <li><b>Transform (slide past):</b> crust is not made or destroyed; earthquakes along the fault.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Earthquakes and volcanoes: why they share locations and sit at continent edges</h3>
+          <ul>
+            <li>Both follow plate boundaries. At continent edges, plates meet, sink or pull apart.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Landforms: earthquakes, mountains, rifts, volcanoes, islands, trenches, Mid-Atlantic Ridge</h3>
+          <ul>
+            <li><b>Rift valley:</b> deep valley where continental crust is pulled apart. <b>Trench:</b> deep valley where oceanic crust sinks. <b>Island arc:</b> volcanic islands at a convergent boundary (Japan).</li>
+            <li><b>Mid-ocean ridge:</b> underwater mountain range where new crust forms (Mid-Atlantic Ridge). <b>Mountain ranges:</b> continental plates push together. <b>Mariana Trench:</b> deep ocean trench.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Seafloor spreading and new vs old ocean crust</h3>
+          <ul>
+            <li>New ocean crust forms at a ridge and moves away. Newest crust is at the ridge; older crust is farther away, near the continents.</li>
+            <li>The Atlantic Ocean widens at the Mid-Atlantic Ridge.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="sheet-group">
+        <h2>Water in Motion</h2>
+        <article class="sheet-item">
+          <h3>Waves: main types, four parts of a wave, frequency and wavelength, interference</h3>
+          <ul>
+            <li><b>Parts:</b> crest (highest point), trough (lowest point), wavelength (crest to crest), amplitude (still water to crest, half wave height).</li>
+            <li><b>Two main groups:</b> wind-driven surface waves (swell, breakers) and long waves from other forces (tsunamis from undersea earthquakes/landslides, tides from gravity). Same: both carry energy through water. Different: cause, wavelength and speed.</li>
+            <li><b>Types:</b> swell (long surface waves from a storm), spilling breaker (gentle shore ≤6°, foam spills), plunging breaker (6–14°, curls into a tube), surging breaker (&gt;14°, surges up with no curling lip), tsunami (long wave from undersea earthquake/landslide), internal wave (below surface between density layers).</li>
+            <li><b>Interference:</b> constructive (crest + crest → taller wave), destructive (crest + trough → small ripple).</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Wave energy: amplitude, frequency, and v = f × wavelength</h3>
+          <ul>
+            <li>v = f × λ. λ = g ÷ (2πf²). Period T = 1 ÷ f. Ex: 0.1 Hz × 150 m = 15 m/s.</li>
+            <li>E = ½ρgA². Energy relates to amplitude squared and wavelength: double the amplitude → 4× the energy. Frequency sets wavelength and speed, not energy. Energy flux P = E × v ÷ 2.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Tides: spring vs neap, Moon and Sun, range, patterns, ebb and flood, grunions and rocky shore life</h3>
+          <ul>
+            <li>Gravity from the Moon and Sun makes two bulges. Lunar day = 24 h 50 min; high tide comes about 50 min later each day.</li>
+            <li><b>Spring:</b> new and full moon, pulls in line, biggest range. <b>Neap:</b> quarters, pulls at right angles, smallest range.</li>
+            <li><b>Patterns:</b> semidiurnal (2 equal highs/lows), mixed semidiurnal (2 unequal highs/lows), diurnal (1 high/1 low). Pattern depends on Moon position, coast shape, ocean basin and Earth's rotation. <b>Flood</b> = coming in (rising); <b>ebb</b> = going out (falling).</li>
+            <li>Grunions spawn on spring high tides at night, just after new and full moons. Rocky shore animals (barnacles, anemones, starfish) hold water or tighten up at low tide. Big tidal range exposes more shore; small range exposes less.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Currents: solar heating, convection, Ekman spiral, gyres, upwelling, thermoclines, ocean vs land</h3>
+          <ul>
+            <li>Sun heats sea and land → warm air rises, cool air sinks → convection cells → wind.</li>
+            <li><b>Ekman transport:</b> surface water moves about 45° right of the wind in the Northern Hemisphere, left in the Southern. <b>Gyres</b> are big loops of currents.</li>
+            <li><b>Upwelling:</b> offshore wind pushes surface water away; cold, nutrient-rich deep water rises. <b>Thermocline:</b> layer where warm surface water changes quickly to cold deep water. Water holds heat better than land; land heats and cools faster.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="sheet-group">
+        <h2>Ocean Chemistry and Climate</h2>
+        <article class="sheet-item">
+          <h3>Ocean acidification: air, CO2 past vs now, sinks, carbonic acid, pH, carbonate, shells, calcification</h3>
+          <ul>
+            <li>CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻. More CO₂ lowers pH: pH below 7 = acid, above 7 = base (surface ocean about 8.10 today).</li>
+            <li>Ocean absorbed about ¼ of human-released CO₂ (a natural sink, but pH drops). CO₂ was about 280 ppm in 1900, about 420 ppm today.</li>
+            <li>Extra H⁺ grabs CO₃²⁻ → less carbonate → slower calcification for coral, pteropods and clams.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Coral bleaching: causes, coral and zooxanthellae, SSTA</h3>
+          <ul>
+            <li>Corals are animals with zooxanthellae algae inside their tissue. The algae give colour and make food.</li>
+            <li>Heat stress makes coral expel the algae; the white skeleton shows through (bleaching). Bleached coral is still alive and can recover if the water cools in time.</li>
+            <li>SSTA = sea surface temperature anomaly. Bleaching threshold here: normal + 1.0 °C = 28.0 °C. DHW = degree heating weeks.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Global warming: ozone layer and UV, greenhouse layer and infrared, build-up, examples</h3>
+          <ul>
+            <li><b>Ozone layer:</b> high in the atmosphere, blocks harmful UV rays. CFCs break ozone and make holes.</li>
+            <li><b>Greenhouse gases</b> (CO₂, CH₄, N₂O, H₂O vapor) trap outgoing infrared heat. More gas → more heat → warmer sea.</li>
+            <li>Air is about 78% nitrogen, 21% oxygen. CO₂ rose from about 280 ppm (1900) to about 420 ppm today.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="sheet-group">
+        <h2>Life in the Ocean</h2>
+        <article class="sheet-item">
+          <h3>Kelp parts: holdfast, stipe, blade, air bladder, thallus</h3>
+          <ul>
+            <li><b>Holdfast:</b> anchors kelp to rock (not a root). <b>Stipe:</b> stem-like support. <b>Blade:</b> leaf-like part that catches sunlight.</li>
+            <li><b>Air bladder:</b> gas-filled bubble that keeps blades near the sunlit surface. <b>Thallus:</b> the whole body of the alga.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Marine flowering plants: algae vs plants; seagrass, mangroves, salt marsh</h3>
+          <ul>
+            <li><b>Algae:</b> no true roots, stems, leaves, flowers or seeds. Kelp is a giant brown alga.</li>
+            <li><b>Marine flowering plants:</b> true roots, stems, leaves, flowers and seeds. Seagrasses (eelgrass, turtle grass) grow underwater. Mangroves are salt-tolerant trees with prop roots. Salt marsh grasses (cordgrass) grow in protected estuaries flooded by tides.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Kelp forest: organisms, how they use kelp, trophic cascade and otters</h3>
+          <ul>
+            <li><b>Eaters:</b> sea urchins, abalone, kelp snails. <b>Shelter:</b> sea otters (wrap in kelp to keep from drifting), kelp bass, rockfish, kelp crabs, harbor seals (hide and hunt in blades).</li>
+            <li>Sea otters eat sea urchins. Trophic cascade: no otters → urchins boom → urchin barren; otters return → kelp recovers. Otters are keystone predators.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Phytoplankton and harmful algal blooms: conditions, toxins, red tide</h3>
+          <ul>
+            <li><b>Phytoplankton:</b> drifting plant-like plankton; makes about half of Earth's oxygen, makes food, and is the base of the food web.</li>
+            <li><b>HAB conditions:</b> warm water, sunlight, nutrients (fertilizer and sewage runoff), calm water.</li>
+            <li><b>Red tide:</b> bloom of Karenia brevis; toxin brevetoxin. Saxitoxin → paralytic shellfish poisoning (Alexandrium). Domoic acid → amnesic shellfish poisoning (Pseudo-nitzschia diatoms).</li>
+            <li>HABs harm with toxins and oxygen loss (decomposers use oxygen); dense algae clog gills and block sunlight.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Microbes: amoeba, algae, copepod, paramecium, bacteria, virus, water flea</h3>
+          <ul>
+            <li><b>Amoeba:</b> protozoan with pseudopods. <b>Algae:</b> plant-like protist, photosynthesizes. <b>Copepod:</b> tiny crustacean, teardrop body, long antennae.</li>
+            <li><b>Paramecium:</b> ciliate protozoan. <b>Bacteria:</b> single-celled, no nucleus (prokaryote). <b>Virus:</b> non-living, needs a host. <b>Water flea (Daphnia):</b> tiny crustacean, jerky jumps.</li>
+          </ul>
+        </article>
+        <article class="sheet-item">
+          <h3>Plankton: phytoplankton vs zooplankton, holoplankton vs meroplankton</h3>
+          <ul>
+            <li>Plankton drift and cannot swim strongly against a current.</li>
+            <li><b>Phytoplankton:</b> plant-like, photosynthesize (diatoms, dinoflagellates, cyanobacteria). <b>Zooplankton:</b> animal plankton (copepods, krill, jellyfish, larvae).</li>
+            <li><b>Holoplankton:</b> whole life as plankton (copepods, krill, diatoms). <b>Meroplankton:</b> part of life as plankton (crab, barnacle, fish, sea urchin larvae).</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <p class="sheet-foot">Swimmy Science · Semester 1 final study sheet · Simplified study facts. Check your class notes for any extra examples your teacher gave.</p>
+  </main>
+</body>
+</html>

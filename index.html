@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swimmy Science — Arcade Marine Biology Playground</title>
+  <meta name="description" content="An arcade-style marine biology study playground. Set sea temperature, carbon dioxide, sunlight and flow, run an 8-week summer, and compare the ideal reef prediction with a live coral-bleaching simulation.">
+  <meta name="theme-color" content="#F1ECDD">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317A6A0'/%3E%3Cpath d='M10 44c8-14 20-14 28-4 6 7 12 6 16 2v12H10z' fill='%23FF5E3A' stroke='%230E2A3A' stroke-width='4'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23FFC83D' stroke='%230E2A3A' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script defer src="data/study-guide.js?v=9"></script>
+  <script defer src="shared.js?v=16"></script>
+  <script defer src="labs/reef/model.js?v=8"></script>
+  <script defer src="labs/reef/scene.js?v=8"></script>
+  <script defer src="graphs.js?v=8"></script>
+  <script defer src="labs/reef/app.js?v=11"></script>
+  <script defer src="labs/wave/model.js?v=1"></script>
+  <script defer src="labs/wave/scene.js?v=1"></script>
+  <script defer src="labs/wave/app.js?v=4"></script>
+  <script defer src="labs/tide/model.js?v=1"></script>
+  <script defer src="labs/tide/scene.js?v=3"></script>
+  <script defer src="labs/tide/app.js?v=4"></script>
+  <script defer src="labs/dive/model.js?v=1"></script>
+  <script defer src="labs/dive/scene.js?v=4"></script>
+  <script defer src="labs/dive/app.js?v=5"></script>
+  <script defer src="tools/microscope.js?v=2"></script>
+  <script defer src="tools/roots.js?v=2"></script>
+  <script defer src="tools/pangea.js?v=2"></script>
+  <script defer src="tools/voyage.js?v=3"></script>
+  <script defer src="tools/sorter.js?v=2"></script>
+  <script defer src="tools/glossary.js?v=2"></script>
+  <script defer src="tools/practical.js?v=3"></script>
+  <script defer src="data/finalcheck-wrong.js?v=2"></script>
+  <script defer src="tools/finalcheck.js?v=18"></script>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="topbar">
+      <a class="brand" href="#reef" aria-label="Swimmy Science home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 22c4-7 10-8 15-3 2.5 2.5 4.5 3 7 1.5V28H5z" fill="#FF5E3A" stroke="#0E2A3A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M9 22c1-4 3.5-7 6.5-8.5" stroke="#0E2A3A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="9.5" r="4.6" fill="#FFC83D" stroke="#0E2A3A" stroke-width="2.2"/>
+            <path d="M20 20c2.5-1 4-3 4.6-5.4" stroke="#0E2A3A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SWIMMY SCIENCE</span>
+          <span class="brand-sub">Arcade study playground</span>
+        </span>
+      </a>
+
+      <nav class="tabbar" aria-label="Choose a lab or tool">
+        <div class="tab-group" role="group" aria-label="Labs">
+          <span class="tab-group-label">Labs</span>
+          <button type="button" class="tab-btn is-active" data-tab="reef" aria-pressed="true">
+            <span class="tab-name">Reef Lab</span>
+            <span class="tab-meta">acid + heat</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="wave" aria-pressed="false" title="Send a wave and see it break">
+            <span class="tab-name">Wave Lab</span>
+            <span class="tab-meta">waves + energy</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tide" aria-pressed="false" title="Move the Moon and watch the tides">
+            <span class="tab-name">Tide Lab</span>
+            <span class="tab-meta">moon + pull</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="dive" aria-pressed="false" title="Dive a probe and map currents">
+            <span class="tab-name">Dive Lab</span>
+            <span class="tab-meta">density + deep</span>
+          </button>
+        </div>
+        <span class="tab-divider" aria-hidden="true"></span>
+        <div class="tab-group" role="group" aria-label="Tools">
+          <span class="tab-group-label">Tools</span>
+          <button type="button" class="tab-btn" data-tab="microscope" aria-pressed="false" title="Explore the microscope and metric units">
+            <span class="tab-name">Microscope</span>
+            <span class="tab-meta">parts + units</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="pangea" aria-pressed="false" title="Fit Pangea and learn plate boundaries">
+            <span class="tab-name">Pangea</span>
+            <span class="tab-meta">drift + plates</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="voyage" aria-pressed="false" title="Plot latitude, longitude and explorer routes">
+            <span class="tab-name">Voyage Map</span>
+            <span class="tab-meta">maps + routes</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="roots" aria-pressed="false" title="Build marine words from roots">
+            <span class="tab-name">Root Words</span>
+            <span class="tab-meta">roots + words</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="sorter" aria-pressed="false" title="Sort plankton, kelp and microbes">
+            <span class="tab-name">Sorter</span>
+            <span class="tab-meta">plankton + kelp</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="glossary" aria-pressed="false" title="Search every term in Swimmy Science">
+            <span class="tab-name">Glossary</span>
+            <span class="tab-meta">terms + search</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="practical" aria-pressed="false" title="Practice hands-on lab skills: microscope, measuring, formulas, tides and maps">
+            <span class="tab-name">Lab Practical</span>
+            <span class="tab-meta">hands-on</span>
+          </button>
+        </div>
+        <span class="tab-divider" aria-hidden="true"></span>
+        <div class="tab-group" role="group" aria-label="Final check">
+          <span class="tab-group-label">Final</span>
+          <button type="button" class="tab-btn" data-tab="finalcheck" aria-pressed="false" title="Take a short mixed quiz from every tab">
+            <span class="tab-name">Final Check</span>
+            <span class="tab-meta">mixed quiz</span>
+          </button>
+        </div>
+      </nav>
+
+      <button type="button" class="study-map-btn" id="studyMapBtn" title="See every study-guide topic and the tab that teaches it">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6.5 9.5 4 14.5 6.5 20 4v13.5L14.5 20 9.5 17.5 4 20z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9.5 4v13.5M14.5 6.5V20" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="study-map-copy">
+          <b>Study map</b>
+          <small id="studyMapCount">0 / 28 lines strong</small>
+        </span>
+      </button>
+    </header>
+
+    <main>
+      <!-- ================================================================== -->
+      <!-- REEF LAB                                                            -->
+      <!-- ================================================================== -->
+      <div class="tab-panel" data-tab-panel="reef">
+
+        <section class="hero" aria-labelledby="reefTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Reef Lab · ocean acidification + coral bleaching · v0.1</p>
+            <h1 id="reefTitle">Heat the water.<br><span class="highlight">Watch the reef.</span></h1>
+            <p class="hero-sub">Set sea temperature, carbon dioxide, sunlight and water flow. Run an 8-week summer. Predict bleaching with the ideal heat-stress rule — then watch the real reef, with flow, light and acid water added in.</p>
+          </div>
+          <ol class="howto" aria-label="How to use Reef Lab">
+            <li>
+              <span class="howto-num">01</span>
+              <span><b>Set the sea</b><small>Tune temperature, CO₂, sunlight and flow.</small></span>
+            </li>
+            <li>
+              <span class="howto-num">02</span>
+              <span><b>Run the summer</b><small>Watch zooxanthellae, shells and colour.</small></span>
+            </li>
+            <li>
+              <span class="howto-num">03</span>
+              <span><b>Compare ideal vs measured</b><small>See what extra factors change.</small></span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="dashboard" aria-label="Reef simulation">
+          <!-- SETUP -->
+          <aside class="panel setup" aria-labelledby="setupTitle">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">YOUR REEF</p>
+                <h2 id="setupTitle">Summer setup</h2>
+              </div>
+              <button type="button" class="text-btn" id="resetDialsBtn" title="Restore the starting dials">Reset dials</button>
+            </div>
+
+            <div class="controls">
+              <div class="control">
+                <div class="control-head">
+                  <label for="tempRange">Sea temperature <span class="label-note">summer average</span></label>
+                  <div class="value-field">
+                    <input id="tempNumber" type="number" inputmode="decimal" min="26.5" max="32" step="0.5" value="27" aria-label="Sea temperature in degrees Celsius">
+                    <span>°C</span>
+                  </div>
+                </div>
+                <input id="tempRange" class="range" type="range" min="26.5" max="32" step="0.5" value="27">
+                <div class="control-hint"><span>26.5 °C</span><span class="calc-hint">SSTA = <b id="sstaHint">0.0 °C</b> above normal</span><span>32 °C</span></div>
+              </div>
+
+              <div class="control">
+                <div class="control-head">
+                  <label for="co2Range">Carbon dioxide <span class="label-note">in the air and sea</span></label>
+                  <div class="value-field">
+                    <input id="co2Number" type="number" inputmode="decimal" min="280" max="1200" step="10" value="420" aria-label="Carbon dioxide in parts per million">
+                    <span>ppm</span>
+                  </div>
+                </div>
+                <input id="co2Range" class="range" type="range" min="280" max="1200" step="10" value="420">
+                <div class="control-hint"><span>280 ppm (pre-industrial)</span><span class="calc-hint">pH = <b id="phHint">8.10</b></span><span>1200 ppm</span></div>
+              </div>
+
+              <div class="control">
+                <div class="control-head">
+                  <label for="sunRange">Sunlight <span class="label-note">clear-sky share</span></label>
+                  <div class="value-field">
+                    <input id="sunNumber" type="number" inputmode="decimal" min="60" max="140" step="5" value="100" aria-label="Sunlight as a percentage of normal">
+                    <span>%</span>
+                  </div>
+                </div>
+                <input id="sunRange" class="range" type="range" min="60" max="140" step="5" value="100">
+                <div class="control-hint"><span>Dim</span><span class="calc-hint">Heat-loss factor <b id="lightHint">1.00×</b></span><span>Bright</span></div>
+              </div>
+
+              <div class="control">
+                <div class="control-head">
+                  <label for="flowRange">Water flow <span class="label-note">current over the reef</span></label>
+                  <div class="value-field">
+                    <input id="flowNumber" type="number" inputmode="decimal" min="0" max="100" step="5" value="70" aria-label="Water flow as a percentage of full flow">
+                    <span>%</span>
+                  </div>
+                </div>
+                <input id="flowRange" class="range" type="range" min="0" max="100" step="5" value="70">
+                <div class="control-hint"><span>0 = still water</span><span class="calc-hint">Flow cools by <b id="flowHint">0.28 °C</b></span><span>Fast</span></div>
+              </div>
+
+              <details class="advanced" id="advancedBox">
+                <summary>
+                  <span>Advanced</span>
+                  <span class="advanced-val" id="advancedSummary">Food 100% · Runoff 20%</span>
+                  <span class="chev" aria-hidden="true">+</span>
+                </summary>
+                <div class="advanced-body">
+                  <div class="control control--compact">
+                    <div class="control-head">
+                      <label for="foodRange">Plankton food <span class="label-note">coral feeding</span></label>
+                      <div class="value-field">
+                        <input id="foodNumber" type="number" inputmode="decimal" min="0" max="150" step="5" value="100" aria-label="Plankton food as a percentage of normal">
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <input id="foodRange" class="range" type="range" min="0" max="150" step="5" value="100">
+                    <div class="control-hint"><span>0 = no food</span><span>150 = rich</span></div>
+                  </div>
+                  <div class="control control--compact">
+                    <div class="control-head">
+                      <label for="runoffRange">Runoff nutrients <span class="label-note">from land</span></label>
+                      <div class="value-field">
+                        <input id="runoffNumber" type="number" inputmode="decimal" min="0" max="100" step="5" value="20" aria-label="Runoff nutrients as a percentage">
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <input id="runoffRange" class="range" type="range" min="0" max="100" step="5" value="20">
+                    <div class="control-hint"><span>Clean water</span><span>Feeds turf algae</span></div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="setup-note" id="setupNote">
+              <span class="setup-note-icon" aria-hidden="true">→</span>
+              <p><b id="setupNoteMain">8-week summer starting at 27.0 °C.</b><span id="setupNoteSub">Bleaching threshold is 28.0 °C (normal + 1.0 °C). Extra factors such as flow cooling are on.</span></p>
+            </div>
+
+            <div class="setup-actions">
+              <button type="button" class="btn btn-primary" id="runBtn">
+                <span id="runBtnLabel">Run the summer</span>
+                <span class="btn-icon" aria-hidden="true">↓</span>
+              </button>
+              <button type="button" class="btn btn-icon-only" id="resetBtn" aria-label="Reset the run" title="Reset the run (R)">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M4 4.5v5h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn-share" id="shareBtn" title="Copy a link with these dials and the result summary">
+              <span class="share-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.5 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M13.8 10.2a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Share this reef</span>
+            </button>
+            <p class="share-status" id="shareStatus" role="status">Link + short result summary.</p>
+            <p class="key-hint"><kbd>Space</kbd> run / replay <span>·</span> <kbd>R</kbd> reset</p>
+          </aside>
+
+          <!-- STAGE -->
+          <section class="stage-card" id="stageCard" aria-label="Reef scene">
+            <canvas id="reefCanvas" role="img" aria-label="Animated reef scene that changes with sea temperature, carbon dioxide, sunlight and flow."></canvas>
+
+            <div class="stage-hud stage-hud--top">
+              <div class="hud-left">
+                <span class="hud-chip hud-chip--place"><i class="dot" aria-hidden="true"></i>REEF PATCH 7</span>
+                <span class="hud-chip hud-chip--status" id="statusChip" data-mode="ready">READY</span>
+              </div>
+              <div class="hud-chip hud-chip--time" aria-label="Season week">
+                <span class="time-label">WEEK</span><span id="weekReadout">0.0</span><span class="time-unit">/ 8</span>
+              </div>
+            </div>
+
+            <div class="impact-banner" id="reefBanner" role="status" hidden>
+              <span class="impact-word" id="bannerWord">BLEACHED!</span>
+              <span class="impact-sub" id="bannerSub">The coral lost most of its zooxanthellae.</span>
+            </div>
+
+            <div class="stage-hud stage-hud--bottom">
+              <span class="hud-hint" id="hudHint">Press Run the summer to start</span>
+              <div class="stage-controls">
+                <button type="button" class="hud-btn" id="pauseBtn" aria-label="Start the season" title="Play / pause">
+                  <span id="pauseIcon" aria-hidden="true"></span>
+                </button>
+                <div class="speed-group" role="group" aria-label="Playback speed">
+                  <button type="button" class="speed-btn" data-speed="0.25" aria-pressed="false">¼×</button>
+                  <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">½×</button>
+                  <button type="button" class="speed-btn is-active" data-speed="1" aria-pressed="true">1×</button>
+                  <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TELEMETRY + RESULTS -->
+          <aside class="side-col" aria-label="Live measurements and results">
+            <section class="panel telemetry" aria-labelledby="telemetryTitle">
+              <div class="panel-head panel-head--tight">
+                <div>
+                  <p class="panel-kicker">RIGHT NOW</p>
+                  <h2 id="telemetryTitle">Live reef</h2>
+                </div>
+                <span class="coral-chip" id="coralChip" data-mode="thriving"><i aria-hidden="true"></i><span id="coralChipText">COLOURFUL</span></span>
+              </div>
+
+              <div class="depth-row">
+                <div>
+                  <p class="micro-label">Zooxanthellae density</p>
+                  <p class="depth-value"><span id="zooxValue">100</span><span class="unit">%</span></p>
+                </div>
+                <div class="depth-side">
+                  <span class="micro-label">Shell condition <b id="shellValue">99%</b></span>
+                  <span class="micro-label">Coral cover <b id="coverValue">100%</b></span>
+                </div>
+              </div>
+
+              <div class="mini-stats">
+                <div class="mini-stat">
+                  <span class="mini-label">SSTA</span>
+                  <span class="mini-value"><span id="sstaValue">+0.0</span><small> °C</small></span>
+                  <span class="mini-sub">above normal</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Heat stress</span>
+                  <span class="mini-value"><span id="dhwValue">0.00</span><small> DHW</small></span>
+                  <span class="mini-sub">degree heating weeks</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Sea pH</span>
+                  <span class="mini-value"><span id="phValue">8.10</span></span>
+                  <span class="mini-sub">lower = more acid</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Calcification</span>
+                  <span class="mini-value"><span id="calcValue">87</span><small> %</small></span>
+                  <span class="mini-sub">vs pre-industrial reef</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel results" aria-labelledby="resultsTitle">
+              <div class="panel-head panel-head--tight">
+                <div>
+                  <p class="panel-kicker">THE BOTTOM LINE</p>
+                  <h2 id="resultsTitle">Reef results</h2>
+                </div>
+                <span class="result-time" id="resultTime">Not run yet</span>
+              </div>
+
+              <div class="low-hero">
+                <div class="low-head">
+                  <span class="micro-label">Lowest zooxanthellae</span>
+                  <span class="tag tag--predicted" id="lowTag">PREDICTED</span>
+                </div>
+                <div class="low-value"><span id="lowValue">100</span><span class="unit">%</span></div>
+                <p class="low-sub" id="lowSub">ideal estimate with no extra factors</p>
+              </div>
+
+              <div class="status-strip status-strip--ideal" id="statusStrip">
+                <span class="safety-icon" id="statusIcon" aria-hidden="true">✓</span>
+                <div class="safety-copy">
+                  <b id="statusTitle">Ideal: reef stays colourful</b>
+                  <span id="statusSub">No heat stress above the bleaching threshold.</span>
+                </div>
+                <span class="safety-badge" id="statusBadge">IDEAL</span>
+              </div>
+
+              <dl class="facts">
+                <div><dt>Bleaching threshold</dt><dd id="factThreshold">28.0 °C</dd></div>
+                <div><dt>Ideal low (no extra factors)</dt><dd id="factIdeal">100%</dd></div>
+                <div><dt>Peak heat stress</dt><dd id="factDhw">—</dd></div>
+                <div><dt>Season-end pH</dt><dd id="factPh">8.10</dd></div>
+                <div><dt>End calcification</dt><dd id="factCalc">87%</dd></div>
+                <div><dt>End coral cover</dt><dd id="factCover">—</dd></div>
+              </dl>
+
+              <p class="results-foot" id="resultsFoot">Change a dial to update the prediction.</p>
+              <button type="button" class="btn btn-save-jump" id="saveBtn" title="Finish a run to save the result" disabled>Save this run</button>
+              <p class="result-save-note" id="saveNote" role="status">Finish a run to save the result.</p>
+            </section>
+          </aside>
+        </section>
+
+        <!-- CHALLENGES -->
+        <section class="challenges" id="challenges" aria-labelledby="challengesTitle">
+          <div class="challenges-head">
+            <div>
+              <p class="eyebrow">SHORT CHALLENGES</p>
+              <h2 id="challengesTitle">Pick a goal. <em>Beat your best.</em></h2>
+            </div>
+            <div class="challenges-side">
+              <p class="challenges-intro">Each challenge loads a starting rig. Run one full summer to get a pass or miss. Your best result is saved on this device.</p>
+              <button type="button" class="text-btn challenge-clear-btn" id="clearChallengeBestsBtn" title="Remove all saved challenge bests from this device" disabled>Clear saved bests</button>
+            </div>
+          </div>
+          <div class="challenge-grid" id="challengeGrid"></div>
+        </section>
+
+        <!-- SAVED RUNS -->
+        <section class="saved-jumps panel" id="savedRuns" aria-labelledby="savedRunsTitle">
+          <div class="saved-jumps-head">
+            <div>
+              <p class="panel-kicker">YOUR DATA</p>
+              <h2 id="savedRunsTitle">Saved runs</h2>
+            </div>
+            <div class="saved-jumps-actions">
+              <button type="button" class="btn saved-import-btn" id="importJumpsBtn" title="Load saved runs from a downloaded Swimmy Science JSON data file">Import data</button>
+              <button type="button" class="btn saved-download-btn" id="downloadJumpsBtn" title="No saved runs to download" disabled>Download data</button>
+              <button type="button" class="text-btn saved-clear-btn" id="clearSavedJumpsBtn" title="No saved runs to clear" disabled>Clear all</button>
+              <input type="file" id="importJumpsInput" accept=".json,application/json" aria-label="Choose a Swimmy Science JSON data file to import" hidden>
+            </div>
+          </div>
+          <p class="saved-jumps-intro">Saved runs stay in this browser on this device. Download a JSON data file to keep a copy. Import a Swimmy Science JSON file to bring saved runs back on another device.</p>
+          <p class="saved-jumps-meta" id="savedMeta">No saved runs yet. Run a summer, then choose Save this run.</p>
+          <p class="saved-jumps-status" id="savedStatus" role="status"></p>
+          <ul class="saved-jumps-list" id="savedList"></ul>
+        </section>
+
+        <!-- TIMELINE + PRESETS -->
+        <section class="timeline" id="timeline" aria-labelledby="timelineTitle">
+          <div class="panel experiment-bar" aria-labelledby="experimentsTitle">
+            <div class="experiment-head">
+              <div>
+                <p class="panel-kicker">ONE-CLICK EXPERIMENTS</p>
+                <h2 class="experiment-title" id="experimentsTitle">Load a setup and compare</h2>
+              </div>
+              <p class="experiment-hint">Each preset loads a known rig. Press Run this rig to play it here, or Run all presets to compare every preset at once. Your next run keeps the last one as a faint dashed line and a small numbers comparison.</p>
+            </div>
+            <div class="preset-row">
+              <div class="preset-list" role="group" aria-label="Experiment presets">
+                <button type="button" class="preset-btn" data-preset="healthy" aria-pressed="false" title="Normal summer with today's carbon dioxide.">Healthy summer</button>
+                <button type="button" class="preset-btn" data-preset="heatwave" aria-pressed="false" title="Sea 2 °C above normal for the whole summer.">Marine heatwave</button>
+                <button type="button" class="preset-btn" data-preset="preindustrial" aria-pressed="false" title="Pre-industrial carbon dioxide at 280 ppm.">Pre-industrial ocean</button>
+                <button type="button" class="preset-btn" data-preset="highco2" aria-pressed="false" title="High carbon dioxide at 900 ppm.">High-CO₂ future</button>
+                <button type="button" class="preset-btn" data-preset="hotbright" aria-pressed="false" title="Hot, bright and slow water.">Hot and bright</button>
+                <button type="button" class="preset-btn" data-preset="textbook" aria-pressed="false" title="Extra factors are off. The measured low should match the ideal formula.">Textbook check</button>
+              </div>
+              <button type="button" class="preset-btn run-all-btn" id="runAllPresetsBtn" aria-controls="allPresetsResults" title="Simulate every preset and compare the numbers">Run all presets</button>
+              <div class="experiment-actions">
+                <div class="experiment-playback" role="group" aria-label="Reef playback controls">
+                  <button type="button" class="hud-btn" id="barPauseBtn" aria-label="Start the season" title="Play / pause">
+                    <span id="barPauseIcon" aria-hidden="true"></span>
+                  </button>
+                  <div class="speed-group" role="group" aria-label="Playback speed">
+                    <button type="button" class="speed-btn" data-speed="0.25" aria-pressed="false">¼×</button>
+                    <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">½×</button>
+                    <button type="button" class="speed-btn is-active" data-speed="1" aria-pressed="true">1×</button>
+                    <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
+                  </div>
+                </div>
+                <button type="button" class="drop-rig-btn" id="dropRigBtn" title="Run the current setup without scrolling up">
+                  <span id="dropRigLabel">Run this rig</span>
+                  <span class="drop-rig-icon" aria-hidden="true">↓</span>
+                </button>
+              </div>
+            </div>
+            <p class="preset-note" id="presetNote">Pick a preset, then press Run this rig. Change a dial or switch preset to keep this run for comparison.</p>
+
+            <section class="all-presets" id="allPresetsResults" aria-labelledby="allPresetsTitle" hidden>
+              <div class="all-presets-head">
+                <p class="panel-kicker" id="allPresetsTitle">All presets</p>
+                <p class="all-presets-hint">Ideal ignores extra factors. The measured column comes from the full day-by-day simulation.</p>
+              </div>
+              <div class="all-presets-table-wrap">
+                <table class="all-presets-table">
+                  <caption class="sr-only">Simulated results for every preset in Reef Lab</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Preset</th>
+                      <th scope="col">Lowest zoox <small>%</small></th>
+                      <th scope="col">Ideal low <small>%</small></th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Peak DHW</th>
+                      <th scope="col">End pH</th>
+                      <th scope="col">End calc <small>%</small></th>
+                    </tr>
+                  </thead>
+                  <tbody id="allPresetsBody"></tbody>
+                </table>
+              </div>
+              <p class="table-scroll-hint">Swipe the table sideways to see more columns →</p>
+            </section>
+
+            <section class="run-compare" id="runCompare" aria-labelledby="runCompareTitle" hidden>
+              <div class="run-compare-head">
+                <p class="panel-kicker" id="runCompareTitle">This run vs previous</p>
+                <p class="run-compare-hint" id="runCompareHint">Run this rig to fill in this run.</p>
+              </div>
+              <table class="run-compare-table">
+                <caption class="sr-only">Numbers for this run compared with the previous run</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col">This run</th>
+                    <th scope="col">Previous</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Lowest zooxanthellae</th>
+                    <td id="cmpLowNow">—</td>
+                    <td id="cmpLowPrev">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Season-end zooxanthellae</th>
+                    <td id="cmpEndNow">—</td>
+                    <td id="cmpEndPrev">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Peak heat stress (DHW)</th>
+                    <td id="cmpDhwNow">—</td>
+                    <td id="cmpDhwPrev">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">End calcification</th>
+                    <td id="cmpCalcNow">—</td>
+                    <td id="cmpCalcPrev">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+          <article class="panel timeline-card">
+            <div class="timeline-head">
+              <div>
+                <p class="panel-kicker">SEASON TIMELINE</p>
+                <h2 id="timelineTitle">How the summer unfolds</h2>
+                <p class="timeline-sub">Zooxanthellae, calcification and heat stress share one time axis. Higher on the reef line means more zooxanthellae and colour.</p>
+              </div>
+              <span class="timeline-status" id="timelineStatus" data-mode="ready">READY</span>
+            </div>
+            <div class="timeline-series-legend">
+              <span class="series-key"><i class="series-swatch series-swatch--z"></i>Zooxanthellae <small>%</small></span>
+              <span class="series-key"><i class="series-swatch series-swatch--calc"></i>Calcification <small>%</small></span>
+              <span class="series-key"><i class="series-swatch series-swatch--dhw"></i>Heat stress <small>DHW</small></span>
+              <span class="series-key series-key--previous" id="previousKey" hidden><i class="series-swatch series-swatch--previous"></i>Previous run <small>faint</small></span>
+            </div>
+            <div class="timeline-canvas-wrap">
+              <canvas id="timelineCanvas" class="timeline-canvas" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="No week selected. Hover, tap, or use arrow keys to inspect the season." aria-describedby="timelineReadoutHint" aria-label="Reef season timeline. Zooxanthellae, calcification and heat stress over time."></canvas>
+            </div>
+            <section class="timeline-readout" aria-label="Selected timeline values">
+              <div class="timeline-readout-head">
+                <div class="timeline-readout-title">
+                  <p class="panel-kicker">TIMELINE READOUT</p>
+                  <button type="button" class="text-btn timeline-readout-clear" id="timelineReadoutClear" hidden>Clear</button>
+                </div>
+                <p id="timelineReadoutHint">Hover or tap the graph. Focus it and use ←/→, Home, End, or Page Up/Down. Esc clears.</p>
+              </div>
+              <dl class="timeline-readout-grid">
+                <div><dt>Week</dt><dd id="timelineReadoutTime">—</dd></div>
+                <div><dt>Zooxanthellae <small>%</small></dt><dd id="timelineReadoutZ">—</dd></div>
+                <div><dt>Calcification <small>%</small></dt><dd id="timelineReadoutCalc">—</dd></div>
+                <div><dt>Heat stress <small>DHW</small></dt><dd id="timelineReadoutDhw">—</dd></div>
+                <div><dt>SSTA <small>°C</small></dt><dd id="timelineReadoutSsta">—</dd></div>
+              </dl>
+            </section>
+            <div class="timeline-events" id="timelineEvents" aria-label="Key moments of the summer">
+              <span class="event-key is-reached" data-event="release"><i class="event-line event-line--release" aria-hidden="true"></i><b>Season start</b><span id="eventRelease">0.00 wk</span></span>
+              <span class="event-key" data-event="threshold"><i class="event-line event-line--taut" aria-hidden="true"></i><b>Bleaching starts</b><span id="eventThreshold">—</span></span>
+              <span class="event-key" data-event="low"><i class="event-line event-line--low" aria-hidden="true"></i><b>Lowest zoox</b><span id="eventLow">—</span></span>
+              <span class="event-key" data-event="end"><i class="event-line event-line--impact" aria-hidden="true"></i><b>Season end</b><span id="eventEnd">8.00 wk</span></span>
+            </div>
+            <div class="key-table-block">
+              <div class="key-table-head">
+                <p class="panel-kicker">THE REEF AT KEY MOMENTS</p>
+                <p class="key-table-note">Percentages compare with a healthy pre-industrial reef. DHW = degree heating weeks.</p>
+              </div>
+              <table class="key-table" id="keyTable">
+                <caption class="sr-only">Zooxanthellae, calcification, heat stress and pH at key moments of the summer</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Moment</th>
+                    <th scope="col">Zooxanthellae</th>
+                    <th scope="col">Calcification</th>
+                    <th scope="col">Heat stress</th>
+                    <th scope="col">pH</th>
+                  </tr>
+                </thead>
+                <tbody id="keyTableBody">
+                  <tr><th scope="row">Season start</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-scroll-hint">Swipe the table sideways to see more columns →</p>
+          </article>
+        </section>
+
+        <!-- LEARN -->
+        <section class="learn" id="learn" aria-labelledby="learnTitle">
+          <div class="learn-head">
+            <div>
+              <p class="eyebrow">THE SCIENCE</p>
+              <h2 id="learnTitle">Why does the reef turn <em>white?</em></h2>
+            </div>
+            <p class="learn-intro">At the lowest zooxanthellae point, the coral has lost the algae that feed it and give it colour. Heat drives the loss. Acid water makes it harder to build a skeleton and a shell. The live numbers below follow your rig.</p>
+          </div>
+
+          <div class="learn-grid">
+            <article class="panel formula-card" aria-labelledby="formulaTitle">
+              <div class="formula-top">
+                <div>
+                  <p class="panel-kicker">LIVE FORMULA</p>
+                  <h3 id="formulaTitle">Turn heat into bleaching</h3>
+                </div>
+                <span class="tag tag--ideal">IDEAL MODEL · NO EXTRA FACTORS</span>
+              </div>
+              <p class="formula-lede">Heat stress adds up over the summer. Each week more than 1 °C above normal adds to <b>degree heating weeks</b> (DHW). At 4 DHW, coral loses about half its zooxanthellae:</p>
+              <div class="equation" aria-label="SSTA equals sea temperature minus 27 degrees Celsius. Ideal first bleaching week equals 4 divided by the quantity SSTA minus 1.">
+                <span><i>SSTA</i> = <i>T</i><sub>sea</sub> − 27 °C</span>
+                <span class="eq-op">·</span>
+                <span><i>first bleach week</i> = 4 ÷ (<i>SSTA</i> − 1)</span>
+                <span class="eq-answer">→&nbsp; <span id="eqResult">none this summer</span></span>
+              </div>
+              <div class="math-steps">
+                <div class="math-step">
+                  <span class="step-num">1</span>
+                  <div>
+                    <p class="step-title">Find how far the water is above normal</p>
+                    <p class="step-line" id="mathSsta">SSTA = 27.0 − 27.0 = 0.0 °C</p>
+                  </div>
+                </div>
+                <div class="math-step">
+                  <span class="step-num">2</span>
+                  <div>
+                    <p class="step-title">Count degree heating weeks over 8 weeks</p>
+                    <p class="step-line" id="mathDhw">DHW = 8 × max(0, 0.0 − 1.0) = 0.0</p>
+                  </div>
+                </div>
+                <div class="math-step">
+                  <span class="step-num">3</span>
+                  <div>
+                    <p class="step-title">Solve for the lowest zooxanthellae</p>
+                    <p class="step-line" id="mathLow">Lowest zoox = 100 − 12.5 × 0.0 = 100% · bleaching starts in week —</p>
+                  </div>
+                </div>
+                <div class="math-step">
+                  <span class="step-num">4</span>
+                  <div>
+                    <p class="step-title">Read the acid effect from pH</p>
+                    <p class="step-line" id="mathCalc">pH = 8.10 → calcification = 87% of a pre-industrial reef</p>
+                  </div>
+                </div>
+              </div>
+              <dl class="symbol-key" aria-label="What the symbols mean">
+                <div><dt>T<sub>sea</sub></dt><dd>sea temperature (°C)</dd></div>
+                <div><dt>SSTA</dt><dd>how far the sea is above the normal summer temperature</dd></div>
+                <div><dt>DHW</dt><dd>degree heating weeks: heat above the bleaching threshold, added up over time</dd></div>
+                <div><dt>Z</dt><dd>zooxanthellae density, the algae living inside coral tissue</dd></div>
+                <div><dt>ppm</dt><dd>parts per million: how many CO₂ molecules in a million air molecules</dd></div>
+                <div><dt>pH</dt><dd>acid scale: below 7 is acid, above 7 is basic</dd></div>
+              </dl>
+              <div class="formula-foot">
+                <span class="formula-foot-dot" aria-hidden="true"></span>
+                <p id="formulaCompare">Ideal estimate: 100% zooxanthellae. Run the summer to compare it with the measured low.</p>
+              </div>
+            </article>
+
+            <div class="learn-side">
+              <article class="panel effects-card" aria-labelledby="effectsTitle">
+                <p class="panel-kicker">PLAY WITH IT</p>
+                <h3 id="effectsTitle">Four dials, four effects</h3>
+                <ul class="effects-list">
+                  <li>
+                    <span class="effect-icon effect-icon--mass" aria-hidden="true">°C</span>
+                    <p><b>Hotter water</b>More heat above normal means more DHW. Coral loses zooxanthellae and turns <strong>white</strong>. Long heat kills the coral.</p>
+                  </li>
+                  <li>
+                    <span class="effect-icon effect-icon--co2" aria-hidden="true">CO₂</span>
+                    <p><b>More carbon dioxide</b>More CO₂ makes more carbonic acid, so pH drops. Less carbonate is free for shells, and <strong>calcification slows</strong>.</p>
+                  </li>
+                  <li>
+                    <span class="effect-icon effect-icon--sun" aria-hidden="true">☀</span>
+                    <p><b>More sunlight</b>Bright light feeds the algae, but in hot water it makes bleaching <strong>worse</strong>. Dim light slows the loss.</p>
+                  </li>
+                  <li>
+                    <span class="effect-icon effect-icon--flow" aria-hidden="true">≈</span>
+                    <p><b>More water flow</b>Moving water cools the coral a little and brings food. It can hold the reef <strong>below</strong> the bleaching threshold.</p>
+                  </li>
+                </ul>
+                <p class="effects-tip"><b>Try it:</b> load the <b>Textbook check</b> preset. Flow cooling, light stress and recovery are off, so the measured low should match the ideal formula almost exactly.</p>
+              </article>
+
+              <article class="panel reality-card" aria-labelledby="realityTitle">
+                <p class="panel-kicker">REALITY CHECK</p>
+                <h3 id="realityTitle">Why the measured reef differs</h3>
+                <p>The ideal rule assumes steady heat and nothing else. The simulation adds flow cooling, light stress, turf algae and recovery. That is why a real reef can land below or above the ideal prediction. When flow keeps the water under the threshold, the reef can stay colourful even at 28 °C.</p>
+                <p class="reality-model"><b>Model limits:</b> one reef patch, one steady summer, no storms and no ocean currents. pH is a fitted curve, not full seawater chemistry. Numbers are tuned for study.</p>
+                <p class="safety-note"><b>Study tool only.</b> This is a simplified model for practice, not a real reef forecast.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="chem-grid">
+            <article class="panel chem-card" aria-labelledby="acidTitle">
+              <p class="panel-kicker">OCEAN ACIDIFICATION · 1</p>
+              <h3 id="acidTitle">CO₂ turns into carbonic acid</h3>
+              <p>Carbon dioxide from the air dissolves in seawater and reacts with water. This makes carbonic acid, which gives off H⁺ ions and lowers pH.</p>
+              <div class="chem-reactions">
+                <p><code>CO₂ + H₂O → H₂CO₃</code></p>
+                <p><code>H₂CO₃ → H⁺ + HCO₃⁻</code></p>
+              </div>
+              <dl class="live-list">
+                <div><dt>Carbon dioxide</dt><dd><span id="acidCo2">420</span> ppm</dd></div>
+                <div><dt>Sea pH</dt><dd><span id="acidPh">8.10</span></dd></div>
+                <div><dt>Calcification</dt><dd><span id="acidCalc">87</span>% of pre-industrial</dd></div>
+                <div><dt>Shell condition</dt><dd><span id="acidShell">99</span>%</dd></div>
+              </dl>
+              <p class="chem-note">The ocean has absorbed about a quarter of the CO₂ people have released. That makes the ocean a <b>natural sink</b>, but it also lowers its pH.</p>
+            </article>
+
+            <article class="panel chem-card" aria-labelledby="shellTitle">
+              <p class="panel-kicker">OCEAN ACIDIFICATION · 2</p>
+              <h3 id="shellTitle">Carbonate, calcium and shells</h3>
+              <p>Extra H⁺ grabs carbonate ions (CO₃²⁻) and turns them into bicarbonate. Less carbonate is free to join calcium (Ca²⁺). That reaction, <b>calcification</b>, is how coral, pteropods and clams build CaCO₃ shells and skeletons.</p>
+              <div class="chem-reactions">
+                <p><code>H⁺ + CO₃²⁻ → HCO₃⁻</code></p>
+                <p><code>Ca²⁺ + CO₃²⁻ → CaCO₃ (shell or skeleton)</code></p>
+              </div>
+              <dl class="live-list">
+                <div><dt>Carbonate left for shells</dt><dd><span id="acidShell2">99</span>% of normal</dd></div>
+                <div><dt>Pre-industrial (280 ppm)</dt><dd>100%</dd></div>
+                <div><dt>Today (about 420 ppm)</dt><dd>about 99% shell · 87% calcification</dd></div>
+              </dl>
+              <p class="chem-note">A weaker shell makes it harder for shelled plankton and coral to grow. That can ripple up the food web.</p>
+            </article>
+
+            <article class="panel chem-card" aria-labelledby="coralTitle">
+              <p class="panel-kicker">CORAL BLEACHING</p>
+              <h3 id="coralTitle">Coral and zooxanthellae</h3>
+              <p>Corals are animals. They live with tiny algae called <b>zooxanthellae</b> inside their tissue. The algae make food by photosynthesis and give the coral its colour. When the sea stays too warm, coral expels the algae. The white skeleton shows through: that is <b>bleaching</b>.</p>
+              <dl class="live-list">
+                <div><dt>Right now on your rig</dt><dd><span id="coralSsta">SSTA +0.0 °C</span> · <span id="coralZ">100% zooxanthellae</span></dd></div>
+                <div><dt>SSTA</dt><dd>sea surface temperature <b>anomaly</b>: how far the water is above its normal summer temperature</dd></div>
+                <div><dt>Bleaching threshold</dt><dd>normal + 1.0 °C = 28.0 °C</dd></div>
+              </dl>
+              <p class="chem-note">Bleached coral is still alive. If the water cools in time, it can take algae back. Too long without algae, and it dies.</p>
+            </article>
+          </div>
+
+          <article class="panel atmo-card" aria-labelledby="atmoTitle">
+            <div class="atmo-copy">
+              <p class="panel-kicker">GLOBAL WARMING · TWO LAYERS, TWO JOBS</p>
+              <h3 id="atmoTitle">Ozone blocks UV. Greenhouse gases trap heat.</h3>
+              <p>They are different layers with different jobs.</p>
+              <ul class="atmo-points">
+                <li><b>Ozone layer:</b> high in the atmosphere, it blocks harmful <b>ultraviolet (UV)</b> rays from the Sun. Chemicals such as CFCs break ozone and make holes. Then more UV reaches the sea and land, which harms skin, plankton and coral.</li>
+                <li><b>Greenhouse gas layer:</b> lets visible sunlight in, but traps outgoing <b>infrared</b> (heat) rays. Burning fuel adds CO₂ and other greenhouse gases. More gas traps more heat, so the sea warms: that is the extra SSTA your reef feels.</li>
+                <li><b>Greenhouse gases:</b> carbon dioxide (CO₂), methane (CH₄), nitrous oxide (N₂O) and water vapor (H₂O).</li>
+              </ul>
+              <p class="chem-note">Air you breathe is about 78% nitrogen, 21% oxygen, and a small share of argon, CO₂ and others. In 1900, CO₂ was about 280 ppm. Today it is about 420 ppm.</p>
+            </div>
+            <div class="atmo-stage">
+              <canvas id="atmoCanvas" class="atmo-canvas" role="img" aria-label="Diagram of sunlight, the ozone layer, UV rays, greenhouse gases and infrared heat."></canvas>
+              <div class="atmo-controls">
+                <button type="button" class="atmo-toggle is-on" id="atmoOzoneBtn" aria-pressed="true">Ozone layer: ON</button>
+                <label class="atmo-slider" for="atmoGhRange">Greenhouse gases <input type="range" id="atmoGhRange" min="0" max="100" step="5" value="35"></label>
+              </div>
+              <p class="atmo-readouts"><span id="atmoUvValue">UV at surface: low</span> <span>·</span> <span id="atmoHeatValue">Heat trapped: medium</span></p>
+              <p class="atmo-note" id="atmoNote">Ozone blocks UV. A thicker greenhouse layer traps more infrared heat and warms the sea.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- OTHER LABS AND QUICK TOOLS (rendered by their own scripts)         -->
+      <!-- ================================================================== -->
+      <div class="tab-panel" data-tab-panel="wave" hidden>
+        <div id="waveRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="tide" hidden>
+        <div id="tideRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="dive" hidden>
+        <div id="diveRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="microscope" hidden>
+        <div id="microscopeRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="pangea" hidden>
+        <div id="pangeaRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="voyage" hidden>
+        <div id="voyageRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="roots" hidden>
+        <div id="rootsRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="sorter" hidden>
+        <div id="sorterRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="glossary" hidden>
+        <div id="glossaryRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="practical" hidden>
+        <div id="practicalRoot"></div>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="finalcheck" hidden>
+        <div id="finalCheckRoot"></div>
+      </div>
+    </main>
+
+    <footer class="page-foot">
+      <p>Swimmy Science · Semester 1 final study tool · Simplified teaching models. Your data stays on this device.</p>
+    </footer>
+  </div>
+
+  <!-- STUDY MAP OVERLAY -->
+  <div class="study-map" id="studyMap" hidden>
+    <div class="study-map-dialog" role="dialog" aria-modal="true" aria-labelledby="studyMapTitle">
+      <div class="study-map-head">
+        <div>
+          <p class="panel-kicker">SEMESTER 1 FINAL</p>
+          <h2 id="studyMapTitle">Study map</h2>
+          <p class="study-map-sub">Every study-guide topic and the tab that teaches it. Your answers in Final Check, the tab quizzes, the Lab Practical and lab challenges set each line to Not seen, Needs work or Strong. Topics missed in your last Final Check show under Study next.</p>
+        </div>
+        <button type="button" class="study-map-close" id="studyMapClose" aria-label="Close study map">×</button>
+      </div>
+      <div class="study-map-groups" id="studyMapGroups"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">Swimmy Science needs JavaScript to run the reef simulation.</p>
+  </noscript>
+</body>
+</html>

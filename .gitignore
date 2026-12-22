@@ -1,0 +1,7 @@
+# Freebuff Desktop project data
+.freebuff/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
