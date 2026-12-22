@@ -33,8 +33,8 @@ The site is hosted on Vercel at <https://www.swimmyscience.com>. The Vercel proj
 
 Every push to the `main` branch deploys to production automatically. The local repository pushes `main` to two GitHub repos:
 
-- `crosbyethan10-ctrl/swimmyscience` (private) — connected to the Vercel project and triggers the deploy.
-- `crosbyethan10-ctrl/Swimmy-Science` (public) — a public copy of the code.
+- `crosbyethan10-ctrl/Swimmy-Science` (public) — connected to the Vercel project and triggers the deploy.
+- `crosbyethan10-ctrl/swimmyscience` (private) — a backup copy of the code.
 
 To publish a change:
 
