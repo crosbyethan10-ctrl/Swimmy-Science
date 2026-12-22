@@ -2,7 +2,7 @@
 
 Swimmy Science is a marine biology study app for Semester 1. It runs in any modern browser. It has no build step, no server, and no account.
 
-Live copy: <https://swimmy-zhxh3b.freebuff.site>
+Live site: <https://www.swimmyscience.com>
 
 ## What it does
 
@@ -27,23 +27,26 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Publish with GitHub Pages
+## Deployment
 
-1. Create a new **public** empty repository on GitHub. Do not add a README, `.gitignore`, or license on GitHub.
-2. Connect this local repository and push `main`:
+The site is hosted on Vercel at <https://www.swimmyscience.com>. The Vercel project is named `swimmyscience`.
 
-   ```bash
-   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-   git push -u origin main
-   ```
+Every push to the `main` branch deploys to production automatically. The local repository pushes `main` to two GitHub repos:
 
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-5. Pick branch **main**, folder **/(root)**, and click **Save**.
-6. Wait one or two minutes. The site is at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
-7. Optionally, add that link in the repository's **About** panel.
+- `crosbyethan10-ctrl/swimmyscience` (private) — connected to the Vercel project and triggers the deploy.
+- `crosbyethan10-ctrl/Swimmy-Science` (public) — a public copy of the code.
 
-All file paths are relative, so the app works from a local folder, a user site, or a project subpath. The only resource from the internet is Google Fonts. If the fonts cannot load, the browser uses system fonts.
+To publish a change:
+
+```bash
+git add -A
+git commit -m "Short note about the change"
+git push
+```
+
+Vercel starts a new production deploy as soon as the push arrives. It usually finishes in under a minute.
+
+All file paths are relative, so the app also works from a local folder or any static host. The only resource from the internet is Google Fonts. If the fonts cannot load, the browser uses system fonts.
 
 ## Files
 
@@ -58,7 +61,7 @@ All file paths are relative, so the app works from a local folder, a user site, 
 | `tools/` | Microscope, Pangea, Voyage Map, Root Words, Sorter, Glossary, Lab Practical, and Final Check |
 | `data/study-guide.js` | Study Map lines and study sheet content |
 | `data/finalcheck-wrong.js` | Wrong-answer explanations for Final Check |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `.nojekyll` | Old GitHub Pages marker; harmless on Vercel |
 
 ## Notes
 
