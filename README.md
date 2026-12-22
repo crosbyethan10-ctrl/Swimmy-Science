@@ -58,7 +58,6 @@ All file paths are relative, so the app also works from a local folder or any st
 | `tools/` | Microscope, Pangea, Voyage Map, Root Words, Sorter, Glossary, Lab Practical, and Final Check |
 | `data/study-guide.js` | Study Map lines and study sheet content |
 | `data/finalcheck-wrong.js` | Wrong-answer explanations for Final Check |
-| `.nojekyll` | Old GitHub Pages marker; harmless on Vercel |
 
 ## Notes
 
